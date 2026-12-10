@@ -1,0 +1,89 @@
+{
+  "Event": {
+    "info": "APT-2026-09 simulated multi-stage intrusion (lab exercise)",
+    "date": "2026-12-09",
+    "threat_level_id": "2",
+    "analysis": "1",
+    "distribution": "0",
+    "Tag": [
+      {
+        "name": "simulation"
+      },
+      {
+        "name": "lab-exercise"
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "217.182.138.150",
+        "to_ids": true,
+        "comment": "C2 and exfiltration destination (stage 7)"
+      },
+      {
+        "category": "Network activity",
+        "type": "domain",
+        "value": "tunnel-exfil.net",
+        "to_ids": true,
+        "comment": "DNS tunnelling parent domain"
+      },
+      {
+        "category": "Network activity",
+        "type": "hostname",
+        "value": "stage7-exfil-99887766554433221100aabbccddeeff.tunnel-exfil.net",
+        "to_ids": true,
+        "comment": "Encoded exfil label"
+      },
+      {
+        "category": "Payload delivery",
+        "type": "filename",
+        "value": "Q4_Audit_Invoice.iso",
+        "to_ids": true,
+        "comment": "Spearphishing ISO lure (T1566.001)"
+      },
+      {
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\ProgramData\\updater.exe",
+        "to_ids": true,
+        "comment": "Persistence payload (T1053.005)"
+      },
+      {
+        "category": "Artifacts dropped",
+        "type": "text",
+        "value": "WindowsUpdateCheck",
+        "to_ids": false,
+        "comment": "Scheduled task name"
+      },
+      {
+        "category": "Artifacts dropped",
+        "type": "filename",
+        "value": "C:\\Users\\Public\\finance_dump_2026.zip",
+        "to_ids": true,
+        "comment": "Staged archive (T1560)"
+      },
+      {
+        "category": "Payload installation",
+        "type": "text",
+        "value": "powershell.exe -nop -w hidden -EncodedCommand ...",
+        "to_ids": false,
+        "comment": "Hidden encoded PowerShell (T1059.001)"
+      },
+      {
+        "category": "Targeting data",
+        "type": "target-machine",
+        "value": "apt-victim-01",
+        "to_ids": false,
+        "comment": "Compromised host"
+      },
+      {
+        "category": "Targeting data",
+        "type": "target-user",
+        "value": "finance_analyst",
+        "to_ids": false,
+        "comment": "Compromised account"
+      }
+    ]
+  }
+}

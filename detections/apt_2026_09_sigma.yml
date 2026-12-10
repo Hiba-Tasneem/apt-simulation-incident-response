@@ -1,0 +1,20 @@
+title: APT-2026-09 Encoded PowerShell and DNS Exfiltration Chain
+id: 8f3b2a10-4c9d-4e7a-b123-9876543210ab
+status: experimental
+description: Detects hidden encoded PowerShell execution and suspicious long DNS tunnelling queries
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_ps:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-w hidden'
+  selection_dns:
+    QueryName|contains: 'tunnel-exfil.net'
+  condition: selection_ps or selection_dns
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

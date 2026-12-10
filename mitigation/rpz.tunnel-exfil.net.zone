@@ -1,0 +1,10 @@
+; BIND response-policy zone (example). Sinkholes tunnel-exfil.net and every subdomain.
+; In named.conf:
+;   options { response-policy { zone "rpz.local"; }; };
+;   zone "rpz.local" { type master; file "/etc/bind/rpz.tunnel-exfil.net.zone"; };
+$TTL 300
+@   IN SOA localhost. root.localhost. ( 1 3600 900 604800 300 )
+    IN NS  localhost.
+; "CNAME ." makes the resolver answer NXDOMAIN
+tunnel-exfil.net    CNAME .
+*.tunnel-exfil.net  CNAME .

@@ -1,0 +1,11 @@
+type,value,context,stage
+ip,217.182.138.150,C2 / exfiltration destination,7
+domain,tunnel-exfil.net,DNS tunnelling parent domain,7
+fqdn,stage7-exfil-99887766554433221100aabbccddeeff.tunnel-exfil.net,Long encoded DNS label used for exfiltration,7
+file,Q4_Audit_Invoice.iso,Spearphishing ISO lure,1
+file,C:\ProgramData\updater.exe,Payload run by the scheduled task,4
+scheduled_task,WindowsUpdateCheck,Persistence task name (onlogon),4
+file,C:\Users\Public\finance_dump_2026.zip,Staged archive of collected data,6
+ip,10.0.15.88,Internal lateral-movement target (victim host not an IoC to block),5
+host,apt-victim-01,Compromised endpoint,all
+user,finance_analyst,Compromised account,all
