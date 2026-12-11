@@ -11,12 +11,20 @@ A simulated 7-stage intrusion (`APT-2026-09`) injected into Elastic Cloud, detec
 | C2 | `217.182.138.150`, `*.tunnel-exfil.net` |
 | Quick read | [SIMPLE-REPORT.md](SIMPLE-REPORT.md) |
 
-## Scope and limitations
-This is a **detection-engineering exercise using synthetic telemetry**.
-- Every event was hand-written and injected with the Bulk API. No real malware, phishing email, PsExec run or DNS tunnel was executed.
-- Security Onion, Wazuh, TheHive, Cortex and a MISP server were **not** deployed. The MISP file in `iocs/` is an export-format file that was not imported into a MISP instance.
-- Persistence, lateral movement and collection (stages 4 to 6) are simulated log lines. No rule detects them yet (see the gap analysis).
-- Chaining the stages together was done by an ES|QL hunting query. It is not an automated correlation rule.
+## What I used, and what I did not
+This is a detection-engineering exercise on **synthetic telemetry**. Elastic Cloud (Kibana) was the only platform I ran. The brief names several other tools; here is exactly where each one stands.
+
+| The brief asks for | What I did |
+|---|---|
+| Phishing, scheduled task, PsExec or Pass-the-Hash, DNS tunnelling | **Simulated as log events** written by hand and loaded with the Bulk API. Nothing was executed on a real network. |
+| Security Onion and Wazuh alerts | **Not used.** Detection was done with three Elastic alert rules. |
+| Hunt IoCs in Kibana and correlate logs | **Done** with KQL and ES\|QL, but on one index of synthetic events, not several real log sources. |
+| TheHive and Cortex investigation | **Not used.** The investigation and timeline are written up in this README. |
+| Share IoCs through MISP | **Not deployed.** The IoCs are in a MISP-format JSON file that I did not import into a MISP server. |
+| YARA and Sigma rules | **Done**, and tested in online tools. |
+| Mitigation plan and incident report | **Done** as documents. The block rules were not applied to a real network. |
+
+Chaining the seven stages together was done by an ES|QL hunting query, not by an automated correlation rule.
 
 ## 1. Preparing the data
 The earlier test events were stamped 7 Dec, outside the rules' 24-hour window. I deleted them (4 documents) and injected a fresh set stamped with current times.
