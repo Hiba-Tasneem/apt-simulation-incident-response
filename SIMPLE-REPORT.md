@@ -3,7 +3,7 @@
 **Date:** 9 December 2026 | **Type:** Lab exercise with synthetic data | **Tools:** Elastic Cloud (Kibana)
 
 ## What I did
-I made up cyber attack against one computer, `apt-victim-01`, and loaded it into a log system as test data. Then I checked whether my alert rules would notice it, and I wrote the files a security team would produce afterwards.
+I made up a 12-minute cyber attack against one computer, `apt-victim-01`, and loaded it into a log system as test data. Then I checked whether my alert rules would notice it, and I wrote the files a security team would produce afterwards.
 
 ## The attack in seven steps
 1. A fake phishing file (`Q4_Audit_Invoice.iso`) was opened by a finance user.
